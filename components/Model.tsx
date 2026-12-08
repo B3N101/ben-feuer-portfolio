@@ -1,6 +1,6 @@
 "use client";
 
-import { useGLTF } from "@react-three/drei";
+import { Center, useGLTF } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useRef } from "react";
 import * as THREE from "three";
@@ -46,5 +46,13 @@ export function Model({
     });
   });
 
-  return <primitive ref={group} object={scene} dispose={null} />;
+  // CAD exports often have their origin away from the part, so center the model
+  // inside the rotating group to spin it in place.
+  return (
+    <group ref={group}>
+      <Center>
+        <primitive object={scene} dispose={null} />
+      </Center>
+    </group>
+  );
 }

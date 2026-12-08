@@ -358,6 +358,26 @@ html {
   border: 1px solid var(--line);
   display: block;
 }
+.gallery figure.plot {
+  grid-column: 1 / -1;
+}
+.gallery figure.plot-half {
+  grid-column: auto;
+}
+@media (min-width: 560px) {
+  .gallery:has(.plot-half) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.gallery .plot img {
+  aspect-ratio: auto;
+  height: auto;
+  padding: 12px;
+  background: #111;
+}
+.gallery .plot-light img {
+  background: #fff;
+}
 .gallery figcaption {
   margin-top: 6px;
   font-size: 13.5px;
@@ -510,6 +530,7 @@ html {
   border-radius: 999px;
 }
 .card-3d {
+  z-index: 2;
   position: absolute;
   top: 12px;
   right: 12px;

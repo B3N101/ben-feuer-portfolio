@@ -11,6 +11,8 @@ export type Project = {
   // Shows a caution-tape "In progress" banner across the card photo.
   inProgress?: boolean;
   summary: string;
+  // Longer overview for the project page; defaults to summary.
+  overview?: string;
   problem?: string;
   highlights: string[];
   tools: string[];
@@ -27,7 +29,10 @@ export type Project = {
   // Optional video shown at the top of the project page.
   video?: string;
   logo?: string;
-  gallery?: { src: string; caption: string; credit?: string }[];
+  // "plot" shows a chart full width and uncropped, in a frame that matches the
+  // chart's own background. "half" makes the gallery two columns and shows the
+  // chart in one of them.
+  gallery?: { src: string; caption: string; credit?: string; plot?: "dark" | "light"; half?: boolean }[];
   // Design history, oldest first. Each step shows a photo, render or video.
   iterations?: {
     label: string;
@@ -64,6 +69,16 @@ export const PROJECTS: Project[] = [
     image: "/blog-images/mracing-overhead.jpg",
     imageCredit: "MRacing",
     gallery: [
+      {
+        src: "/blog-images/mracing-pressure-cloud.png",
+        caption: "Rear wing surface pressure point cloud (Pa)",
+        plot: "dark",
+      },
+      {
+        src: "/blog-images/mracing-selected-elements.png",
+        caption: "Side view of the rear wing pressure points, with the secondary and tertiary elements selected",
+        plot: "dark",
+      },
       { src: "/blog-images/mold-web.jpg", caption: "Composite layup molds in the MRacing shop" },
       { src: "/blog-images/mracing-sunset.jpg", caption: "An MRacing car with its rear wing package", credit: "MRacing" },
       { src: "/blog-images/mracing-autocross.jpg", caption: "Autocross at Formula SAE Michigan", credit: "MRacing" },
@@ -93,6 +108,29 @@ export const PROJECTS: Project[] = [
     image: "/blog-images/nhrl-arena.jpg",
     imageCredit: "NHRL",
     gallery: [
+      {
+        src: "/blog-images/nhrl-weapon-evolution.png",
+        caption: "Topology optimization of a two-tooth weapon disk, from iteration 10 to the final design at 260",
+        plot: "light",
+      },
+      {
+        src: "/blog-images/nhrl-weapon-impact-stress.png",
+        caption: "Von Mises stress under the impact load case (MPa)",
+        plot: "light",
+        half: true,
+      },
+      {
+        src: "/blog-images/nhrl-weapon-spin-stress.png",
+        caption: "Von Mises stress under the spin load case (MPa)",
+        plot: "light",
+        half: true,
+      },
+      {
+        src: "/blog-images/nhrl-weapon-cut-profile.png",
+        caption: "Final cut profile: 1.60 kg, 8.10 × 10⁻³ kg·m²",
+        plot: "light",
+        half: true,
+      },
       { src: "/blog-images/nhrl-fire.jpg", caption: "The NHRL arena, including its flamethrower hazards", credit: "NHRL" },
     ],
   },
@@ -253,57 +291,33 @@ export const PROJECTS: Project[] = [
     date: "Fall 2026",
     tag: "Course",
     role: "Design Team Member · ME 250 Team 54",
-    status: "In progress · Design review complete",
+    status: "In progress",
     inProgress: true,
     summary:
-      "A robot my four-person team is designing and building for ME 250 at Michigan. In the saloon section of the course, it opens the saloon door for our squad, knocks over robbers and hangs hats on hooks, all inside a 10 × 10 × 12 in envelope.",
+      "The robot my four-person team is building for the Fall 2026 ME 250 design project, where the four teams in our class work together to complete a series of tasks.",
+    overview:
+      "The robot my four-person team is building for the Fall 2026 ME 250 design project, where the four teams in our class work together to complete a series of tasks. Every engineering decision has to be thoroughly explained. We measured the force required to open the door, used those measurements to run our motor selection calculations, and presented our decisions to a panel of graduate teaching assistants and professors before moving on to manufacturing. From there, we make the parts ourselves in the machine shop on the lathe, mill and waterjet, then assemble the robot.",
     problem:
-      "Open the saloon door in 30 ± 20 s, hang 3 ± 1 hats and knock over robbers, while sharing a cramped saloon with a second robot.",
-    highlights: [
-      "Generated eight concepts as a team (I sketched two of them) and scored them in a weighted Pugh chart",
-      "Merged the best ideas: one concept's rack-and-pinion hat lift with another's rear door hook",
-      "Measured door pull force with a force gauge at 11 opening distances: F = 0.198d + 7.47 N (R² = 0.95), giving a 10.6 N design load",
-      "First-principles analysis showed the Tamiya double gearbox (344:1) opens the door with a 1.3× margin, in about 11 s",
-      "A height analysis showed the 8.9 in lift only fits under the 12 in limit, so we reworked the lift layout",
-      "Test data showed a pin couldn't pull the door reliably, so we switched to a 3D-printed J-hook",
-    ],
-    tools: ["CAD", "FDM 3D Printing", "Pugh Chart", "Force Gauge Testing"],
-    specs: [
-      { k: "Envelope", v: "10 × 10 × 12 in" },
-      { k: "Drive", v: "Tamiya double, 344:1" },
-      { k: "Door load", v: "10.6 N · 1.3× SF" },
-      { k: "Lift travel", v: "6 in" },
-    ],
-    materials: [
-      { label: "Frame", value: "Aluminum plate & angle" },
-      { label: "Mast", value: "2 × 1 in aluminum tube" },
-      { label: "Lift", value: "Nylon rack · Pololu motor" },
-      { label: "Door hook", value: "3D-printed" },
-      { label: "Wheels", value: "BaneBots + polypropylene" },
-    ],
-    image: "/blog-images/me250-card.jpg",
-    heroImage: "/blog-images/me250-concepts.jpg",
+      "Our team is responsible for opening a spring-loaded door, knocking down weighted pins (known in the game as robbers) and hanging three hats on elevated pins. We can only use the mandated low-power toy motors, a limited amount of stock material and a 3D printing quota. No outside parts or money allowed.",
+    highlights: [],
+    tools: ["CAD", "Lathe", "Mill", "Waterjet", "Soldering", "FDM 3D Printing", "Force Gauge Testing"],
+    modelUrl: "/models/me250-rmp.glb",
     iterations: [
       {
         label: "1",
-        title: "Concept scoring",
-        caption: "Eight concepts scored on door, hats, robbers, mobility, manufacturability and creativity.",
-        image: "/blog-images/me250-pugh.jpg",
-      },
-      {
-        label: "2",
         title: "Final concept sketch",
         caption: "Hat lift on a rack, control box, and a door hook on the back.",
         image: "/blog-images/me250-sketch.jpg",
       },
       {
-        label: "3",
+        label: "2",
         title: "CAD model",
         caption: "Rack-and-pinion lift with a scoop platform for the hats.",
         image: "/blog-images/me250-lift.jpg",
       },
     ],
     gallery: [
+      { src: "/blog-images/me250-concepts.jpg", caption: "Team concept sketches" },
       { src: "/blog-images/me250-door-test.jpg", caption: "Measuring door pull force with a force gauge" },
       { src: "/blog-images/me250-force-plot.jpg", caption: "Door force vs. opening distance, with a linear fit" },
       { src: "/blog-images/me250-drivetrain.jpg", caption: "Drivetrain: double gearbox, rubber drive wheels, L-brackets" },
@@ -390,7 +404,7 @@ export const TIMELINE: TimelineEntry[] = [
     org: "ME 250 · Design & Manufacturing I",
     place: "Ann Arbor, MI",
     points: [
-      "Designing a robot that opens a door, hangs hats and knocks over robbers in a 10 × 10 × 12 in envelope.",
+      "Designing a robot that opens a door, hangs hats and knocks over robbers.",
       "Ran door-force testing and first-principles drive and lift analyses ahead of the design review.",
     ],
     projectId: "me250-robot",

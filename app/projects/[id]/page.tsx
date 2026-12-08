@@ -95,7 +95,7 @@ export default async function ProjectPage({
             <div>
               <section>
                 <h2>Overview</h2>
-                <p>{project.summary}</p>
+                <p>{project.overview ?? project.summary}</p>
               </section>
               {project.problem && (
                 <section>
@@ -105,14 +105,16 @@ export default async function ProjectPage({
                   <p>{project.problem}</p>
                 </section>
               )}
-              <section>
-                <h2>Highlights</h2>
-                <ul>
-                  {project.highlights.map((h) => (
-                    <li key={h}>{h}</li>
-                  ))}
-                </ul>
-              </section>
+              {project.highlights.length > 0 && (
+                <section>
+                  <h2>Highlights</h2>
+                  <ul>
+                    {project.highlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                </section>
+              )}
               {project.iterations && project.iterations.length > 0 && (
                 <section>
                   <h2>
@@ -153,7 +155,7 @@ export default async function ProjectPage({
                   </h2>
                   <div className="gallery">
                     {project.gallery.map((g) => (
-                      <figure key={g.src}>
+                      <figure key={g.src} className={g.plot ? `plot plot-${g.plot}${g.half ? " plot-half" : ""}` : undefined}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={g.src} alt={g.caption} loading="lazy" />
                         <figcaption>
